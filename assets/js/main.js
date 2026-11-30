@@ -110,7 +110,50 @@
   $$('[data-count]').forEach(el => io.observe(el));
 
   /* ---------- 5. Chữ lớn vừa khít bề ngang thiết kế (font dự phòng có độ rộng khác) ---------- */
-  const fit = () => $$('[data-fit]').forEach(el => {
+  // Chữ lớn khớp mép nét chữ (không phải mép hộp chữ) với lề thiết kế hai bên
+  const ctx = document.createElement('canvas').getContext('2d');
+  const fitInk = el => {
+    el.style.fontSize = ''; el.style.left = '';
+    if (!isDesktop()) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+    const ls = parseFloat(cs.letterSpacing) || 0, txt = el.textContent.trim();
+    const bearings = size => {
+      ctx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+      const a = ctx.measureText(txt[0]), z = ctx.measureText(txt[txt.length - 1]);
+      return { lb: -a.actualBoundingBoxLeft, rb: z.width - z.actualBoundingBoxRight };
+    };
+    const ink = (size, w) => { const { lb, rb } = bearings(size); return w - ls * size / fs - rb - lb; };
+    const w0 = el.scrollWidth, target = +el.dataset.ink * rem / 10;
+    const size = fs * target / ink(fs, w0);
+    el.style.fontSize = size + 'px';
+    const { lb } = bearings(size);
+    el.style.left = (+el.dataset.left * rem / 10 - lb) + 'px';
+  };
+  // Canh mép nét chữ (bỏ khoảng hở đầu/cuối của glyph) vào đúng lề 64px
+  const EDGE = [['.hero-title', 'left'], ['.w1', 'left'], ['.w2', 'right'], ['.private>.h-xl', 'left'], ['.paths-head h2', 'left'], ['.network .split-head h2', 'left'], ['.knowledge .split-head h2', 'left'], ['.europe-song', 'left']];
+  const edgeFix = ([sel, side]) => {
+    const el = $(sel); if (!el) return;
+    const prop = side === 'left' ? 'marginLeft' : 'marginRight';
+    el.style[prop] = '';
+    if (!isDesktop()) return;
+    const tr = el.style.translate; el.style.translate = 'none';
+    const k = innerWidth / 1680, cs = getComputedStyle(el), txt = el.textContent.trim().replace(/\s+/g, ' ');
+    const fs = parseFloat(cs.fontSize), ls = parseFloat(cs.letterSpacing) || 0;
+    ctx.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    const rg = document.createRange(); rg.selectNodeContents(el);
+    const rects = [...rg.getClientRects()];
+    if (side === 'left') {
+      const g = ctx.measureText(txt[0]), L = Math.min(...rects.map(r => r.left));
+      el.style[prop] = -((L - g.actualBoundingBoxLeft) - 64 * k) + 'px';
+    } else {
+      const g = ctx.measureText(txt[txt.length - 1]), R = Math.max(...rects.map(r => r.right));
+      const gap = innerWidth - (R - ls - (g.width - g.actualBoundingBoxRight));
+      el.style[prop] = -(gap - 64 * k) + 'px';
+    }
+    el.style.translate = tr;
+  };
+  const fit = () => $$('[data-ink]').forEach(fitInk) || $$('[data-fit]').forEach(el => {
     el.style.fontSize = '';
     if (!isDesktop()) return;
     const target = +el.dataset.fit * parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
@@ -215,7 +258,7 @@
   $$('.chips button').forEach(b => b.addEventListener('click', () => $$('.chips button').forEach(x => x.classList.toggle('is-active', x === b))));
 
   /* ---------- Khởi động ---------- */
-  const init = () => { fit(); onScroll(lenis ? lenis.scroll : scrollY); };
+  const init = () => { fit(); EDGE.forEach(edgeFix); onScroll(lenis ? lenis.scroll : scrollY); };
   (document.fonts?.ready || Promise.resolve()).then(init);
   addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(init, 150); });
   init();
