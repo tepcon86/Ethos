@@ -1,358 +1,52 @@
-<!doctype html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethos · Thế giới là nhà, tài sản là toàn cầu</title>
-<meta name="description" content="Ethos tư vấn định cư, quốc tịch và đầu tư cho những gia đình muốn có một chân trời thứ hai ở châu Âu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethos · Website demos</title>
+<style>
+@font-face{font-family:"Baskervville";font-weight:400 700;src:url("baskervville-latin.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:300 700;src:url("plus-jakarta-sans-latin.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:#f3efe9;color:#182c30;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:clamp(32px,5vw,72px) clamp(20px,4vw,64px) 56px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.logo{height:34px;width:auto}
+h1{font-family:"Baskervville",Georgia,serif;font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:1;margin-top:28px}
+h1 em{font-style:normal;color:#a8793c}
+.note{max-width:420px;font-size:14px;line-height:1.6;color:rgba(24,44,48,.75)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+a.demo{display:block;color:inherit;text-decoration:none;background:#fff;box-shadow:0 24px 48px -32px rgba(24,44,48,.35)}
+.thumb{aspect-ratio:1680/1000;overflow:hidden;background:#182c30}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+a.demo:hover .thumb img{transform:scale(1.025)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px}
+.meta b{display:block;font-family:"Baskervville",Georgia,serif;font-weight:400;font-size:32px;line-height:1.1}
+.meta span{display:block;margin-top:6px;font-size:13px;color:rgba(24,44,48,.7)}
+.go{flex:none;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;background:#182c30;color:#fff;font-size:13px;transition:background-color .6s}
+a.demo:hover .go{background:#b64631}
+.meta .go{display:inline-flex;margin-top:0;color:#fff;font-size:13px}
+a.demo:focus-visible{outline:2px solid #b64631;outline-offset:4px}
+</style>
 </head>
 <body>
-
-<!-- Biểu tượng dùng chung -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="emblem" viewBox="0 0 36 36"><path fill="currentColor" d="M36 12.6494L31.5524 8.20293L31.2773 8.47801L31.9855 15.6933L30.118 17.5603L28.3589 17.3348L20.0862 16.3788L23.5459 12.92L27.9845 13.2401L28.3453 13.2717L28.643 12.9741L23.0137 7.35964L22.716 7.65727L22.7565 8.14882L23.0678 12.4555L19.6081 15.9143L18.6563 7.64374L18.4082 5.86246L20.2757 3.99549L27.4928 4.7035L27.768 4.42841L23.3339 0L17.9932 5.33935L12.6526 0L8.20499 4.44645L8.48014 4.72153L15.7018 4.01353L17.5647 5.86246L17.3347 7.62119L16.3784 15.9098L12.9232 12.451L13.2344 8.14431L13.275 7.65276L12.9773 7.35513L7.36148 12.9696L7.65919 13.2672L8.02907 13.2356L12.4586 12.9154L15.9183 16.3743L7.64115 17.3303L5.88648 17.5558L4.01453 15.6888L4.72723 8.47351L4.45207 8.19842L0.00450824 12.6449L5.32715 17.9887L0 23.3281L4.44756 27.7745L4.72272 27.5039L4.01002 20.2886L5.88197 18.4216L7.63663 18.6516L15.9138 19.6032L12.4541 23.062L8.03358 22.7373L7.6637 22.7057L7.366 23.0034L12.9954 28.6178L13.2931 28.3202L13.2525 27.8377L12.9412 23.522L16.3964 20.0631L17.3527 28.3337L17.5828 30.0924L15.7018 31.9639L8.48465 31.2559L8.2095 31.531L12.6571 35.9775L17.9932 30.6652L23.3339 36L27.7815 31.5536L27.5063 31.2785L20.2892 31.9865L18.4082 30.097L18.6383 28.3382L19.59 20.0676L23.0497 23.5265L22.7385 27.8422L22.6979 28.3247L22.9956 28.6223L28.6295 22.9989L28.3318 22.7012L27.9574 22.7328L23.5324 23.053L20.0727 19.5941L28.3318 18.6471L30.091 18.4171L31.9719 20.2931L31.2638 27.5085L31.5389 27.779L36 23.3281L30.6458 17.9887L36 12.6494Z"/></symbol>
-  <symbol id="quote" viewBox="0 0 40 36"><path fill="currentColor" d="M16.6275 28.6753C16.6275 32.5714 13.3333 36 8.78432 36C4.23529 36 0 32.4156 0 25.5584C0 10.9091 8.94118 2.02598 17.7255 0V5.61038C10.9804 7.48052 6.7451 14.961 6.58823 21.8182C7.05882 21.3506 8 21.039 9.41177 21.039C13.6471 21.039 16.6275 24.1558 16.6275 28.6753ZM38.902 28.6753C38.902 32.5714 35.6078 36 31.0588 36C26.5098 36 22.2745 32.4156 22.2745 25.5584C22.2745 10.9091 31.2157 2.02598 40 0V5.61038C33.2549 7.48052 29.0196 14.961 28.8627 21.8182C29.3333 21.3506 30.2745 21.039 31.6863 21.039C35.9216 21.039 38.902 24.1558 38.902 28.6753Z"/></symbol>
-  <symbol id="ethos-word" viewBox="0 0 915 126"><g fill="currentColor"><path d="M0 123V118.817H16.8346L27.6088 108.024V17.9764L16.8346 7.1826H0V3H141.222L143 48.3879H140.306L110.435 7.1826H68.4698L60.1198 17.9764V56.1594H78.1126L100.765 29.9035H103.782V87.2186H100.873L78.1126 60.369H60.1198V107.916L67.958 118.062H107.068L140.226 77.5851H142.919V122.973L0 123Z"/><path d="M328 3.02694V43.4582H325.088L299.984 7.23181H274.071V108.04L286.232 118.822H302.842V123H212.807V118.822H229.795L241.713 108.04V7.23181H216.232L191.02 43.4313H188V3L328 3.02694Z"/><path d="M487.119 54.9298V17.9798L476.339 7.18354H465.559V3H546.973V7.18354H530.426L519.646 17.9798V108.02L530.426 118.816H547V123H465.586V118.816H476.366L487.146 108.02V61.1646H429.259V107.831L440.038 118.628H450.656V122.811H369V118.628H385.843L396.623 107.831V17.9798L385.843 7.18354H369V3H450.656V7.18354H440.146L429.366 17.9798V55.0108L487.119 54.9298Z"/><path d="M579 63.1209C579 44.8484 586.668 29.7646 602.003 17.8695C617.339 5.97441 636.833 0.0179143 660.486 0C684.139 0 703.643 5.99233 718.996 17.977C734.35 29.9616 742.018 45.0096 742 63.1209C742 81.3218 734.332 96.3429 718.996 108.184C703.661 120.026 684.157 125.964 660.486 126C636.833 126 617.339 120.061 602.003 108.184C586.668 96.3071 579 81.286 579 63.1209ZM660.486 4.80998C645.494 4.80998 634.371 9.58414 627.118 19.1324C619.865 28.6807 616.257 43.3077 616.293 63.0134C616.293 82.7191 619.901 97.2834 627.118 106.706C634.335 116.129 645.458 120.885 660.486 120.975C675.515 120.975 686.602 116.237 693.747 106.76C700.891 97.2834 704.5 82.7012 704.572 63.0134C704.572 43.3077 700.964 28.6628 693.747 19.0787C686.467 9.6737 675.425 4.80998 660.486 4.80998Z"/><path d="M793.259 125.384V81.022H796.422C803.125 94.8554 811.687 104.972 822.108 111.372C832.528 117.772 845.549 120.98 861.171 120.998C872.825 120.998 882.057 119.002 888.867 115.008C895.678 111.051 899.083 105.73 899.083 99.1249C899.183 96.472 898.547 93.8429 897.246 91.5266C895.946 89.2104 894.03 87.2965 891.709 85.9956C886.812 83.0185 877.088 80.612 862.539 78.7758C860.716 78.5084 858.061 78.241 854.629 77.8934C834.199 75.5403 819.623 72.2335 810.9 67.9729C804.947 65.2677 799.801 61.0659 795.967 55.7795C792.611 50.7686 790.88 44.8507 791.006 38.8264C791.006 27.5956 796.002 18.3169 805.994 10.9901C815.986 3.6634 828.873 0 844.656 0C861.352 -0.0142757 877.75 4.40673 892.165 12.8085L906.268 0.133742H909.298V38.2114H906.161C899.511 27.8188 890.43 19.193 879.698 13.0759C869.016 7.52755 857.099 4.76777 845.058 5.05388C833.636 5.05388 824.798 6.83654 818.542 10.4019C815.716 11.7618 813.334 13.8929 811.673 16.548C810.012 19.2032 809.14 22.2735 809.158 25.403C809.158 35.2967 824.065 42.1689 853.879 46.0194C861.011 46.9286 866.561 47.7041 870.502 48.2656C885.123 50.3691 896.187 54.6029 903.694 60.967C907.372 64.0215 910.301 67.8742 912.257 72.2306C914.214 76.5871 915.146 81.332 914.982 86.1026C915.165 91.7908 913.931 97.4356 911.39 102.532C908.85 107.628 905.081 112.015 900.423 115.303C890.717 122.433 877.428 125.999 860.555 125.999C851.616 126.045 842.707 124.967 834.038 122.79C826.127 120.834 818.547 117.725 811.544 113.564L796.315 125.49L793.259 125.384Z"/></g></symbol>
-</svg>
-
-<!-- HEADER -->
-<header class="site-header" id="top">
-  <nav class="nav-pill" aria-label="Điều hướng chính">
-    <a class="is-active" href="#top">Trang chủ</a>
-    <a href="#cu-tru">Cư trú</a>
-    <a href="#quoc-tich">Quốc tịch</a>
-    <a href="#private">Ethos Private</a>
-    <a href="#kien-thuc">Kiến thức</a>
-  </nav>
-  <a class="brand" href="#top" aria-label="Ethos, về đầu trang"><img src="assets/img/logo-white.png" alt="Ethos · The vision that leads to global stature" width="120" height="72"></a>
-  <a class="btn btn-rust header-cta" href="#lien-he">Đặt lịch tư vấn</a>
-  <button class="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+<header>
+  <div>
+    <img class="logo" src="logo.svg" alt="Ethos">
+    <h1>Website demos,<br><em>two directions</em></h1>
+  </div>
+  <p class="note">Each demo opens with the intro animation, then the page. Use “Skip” at the bottom right to go straight in.</p>
 </header>
-<div class="mobile-menu" aria-hidden="true">
-  <a href="#top">Trang chủ</a><a href="#cu-tru">Cư trú</a><a href="#quoc-tich">Quốc tịch</a><a href="#private">Ethos Private</a><a href="#kien-thuc">Kiến thức</a>
-  <a class="btn btn-rust" href="#lien-he">Đặt lịch tư vấn</a>
-</div>
-
-<main>
-
-<!-- 01 · HERO -->
-<section class="hero" aria-label="Giới thiệu">
-  <div class="hero-slides" aria-hidden="true">
-    <div class="slide is-active"><img src="assets/img/banner-1.jpg" alt=""></div>
-    <div class="slide"><img src="assets/img/banner-2.jpg" alt=""></div>
-    <div class="slide"><img src="assets/img/banner-3.jpg" alt=""></div>
-  </div>
-  <div class="hero-shade"></div>
-  <div class="hero-side">
-    <ul class="hero-services">
-      <li>CƯ TRÚ</li><li>QUỐC TỊCH</li><li>ĐẦU TƯ</li><li>BẤT ĐỘNG SẢN</li>
-    </ul>
-    <div class="hero-dots" role="tablist" aria-label="Chọn ảnh">
-      <button role="tab" aria-label="Ảnh 1" class="is-active"><i></i></button>
-      <button role="tab" aria-label="Ảnh 2"><i></i></button>
-      <button role="tab" aria-label="Ảnh 3"><i></i></button>
-    </div>
-  </div>
-  <div class="hero-content">
-    <h1 class="hero-title">
-      <span class="line"><span>MỖI GIA ĐÌNH XỨNG ĐÁNG</span></span>
-      <span class="line gold"><span>MỘT CHÂN TRỜI THỨ 2</span></span>
-    </h1>
-    <a class="circle-btn hero-arrow" href="#cau-chuyen" aria-label="Cuộn xuống">↗</a>
-  </div>
-  <p class="hero-tagline">Thế giới là nhà · Tài sản là toàn cầu · Di sản là truyền đời</p>
-</section>
-
-<!-- 01b · SỐ LIỆU & THẺ CÂU CHUYỆN -->
-<section class="stats" id="cau-chuyen">
-  <img class="stats-map" src="assets/img/world-map.png" alt="" data-speed="-0.06">
-  <div class="stats-quote reveal">
-    <svg class="q-icon"><use href="#quote"/></svg>
-    <p>Họ đầu tư cho tương lai của chính mình,<br> của con cái và những ước mơ đã ấp ủ từ lâu.</p>
-  </div>
-  <ul class="stats-row">
-    <li class="reveal" style="--d:0"><b>2017</b><span>Hoạt động từ năm</span></li>
-    <li class="reveal" style="--d:1"><b data-count="120" data-suffix="+">120+</b><span>Gia đình UHNW đã đồng hành</span></li>
-    <li class="reveal" style="--d:2"><b data-count="20" data-suffix="+">20+</b><span>Chương trình</span></li>
-    <li class="reveal" style="--d:3"><b data-count="5">5</b><span>Nơi hiện diện</span></li>
-  </ul>
-  <div class="fan" data-fan>
-    <article class="story-card" style="--x:428.1;--y:426.9;--r:-18.43deg;--i:0">
-      <header><img src="assets/img/avatar-1.jpg" alt=""><div><strong>Gia đình chị H.</strong><small>Hà Nội → Hy Lạp</small></div><span>•••</span></header>
-      <img class="sc-photo" src="assets/img/story-1.jpg" alt="Gia đình chị H. ba thế hệ">
-    </article>
-    <article class="story-card" style="--x:590.3;--y:441;--r:-10.8deg;--i:1">
-      <header><img src="assets/img/avatar-2.jpg" alt=""><div><strong>Ba thế hệ nhà ông K.</strong><small>Hải Phòng → Hungary</small></div><span>•••</span></header>
-      <img class="sc-photo" src="assets/img/story-2.jpg" alt="Ba thế hệ nhà ông K.">
-    </article>
-    <article class="story-card" style="--x:767.8;--y:405.7;--r:7.94deg;--i:2">
-      <header><img src="assets/img/avatar-3.jpg" alt=""><div><strong>Anh T.</strong><small>TP.HCM → Thổ Nhĩ Kỳ</small></div><span>•••</span></header>
-      <img class="sc-photo" src="assets/img/story-3.jpg" alt="Anh T.">
-    </article>
-    <article class="story-card" style="--x:928.3;--y:495;--r:16.03deg;--i:3">
-      <header><img src="assets/img/avatar-4.jpg" alt=""><div><strong>Chị L. và hai con</strong><small>Đà Nẵng → Malta</small></div><span>•••</span></header>
-      <img class="sc-photo" src="assets/img/story-4.jpg" alt="Chị L. và hai con">
-    </article>
-  </div>
-</section>
-
-<!-- 02 · VỀ ETHOS -->
-<section class="about">
-  <img class="about-bg" src="assets/img/about-bg.jpg" alt="" data-speed="-0.08">
-  <div class="about-inner">
-    <h2 class="h-xl reveal"><span>LẮNG NGHE TRƯỚC</span> <span>TƯ VẤN SAU, <em>CHO CẢ GIA ĐÌNH</em></span></h2>
-    <div class="about-row">
-      <div class="about-col">
-        <div class="img-wrap reveal" style="--d:0"><img src="assets/img/about-1.jpg" alt="Buổi tư vấn hồ sơ" style="aspect-ratio:400/360"></div>
-        <p class="about-note reveal" style="--d:1"><span>+</span>Khách hàng của chúng tôi không mua một dịch vụ di trú.</p>
-      </div>
-      <div class="about-card reveal" style="--d:1">
-        <div>
-          <svg class="ico36"><use href="#emblem"/></svg>
-          <h3>Bắt đầu bằng câu chuyện<br>của gia đình</h3>
-          <i class="rule"></i>
-          <p>Hoạt động từ năm 2017, Ethos đã xây dựng được vị thế vững chắc với vai trò là đơn vị tư vấn cho các cá nhân, gia đình giàu và siêu giàu (HNWIs và UHNWIs) trên hành trình đầu tư và định cư toàn cầu của họ.</p>
-        </div>
-        <a class="btn btn-white" href="#lien-he">Gặp Ethos <span>→</span></a>
-      </div>
-      <div class="about-col right">
-        <div class="img-wrap reveal" style="--d:2"><img src="assets/img/about-2.jpg" alt="Chuyên viên Ethos lắng nghe gia đình" style="aspect-ratio:360/380"></div>
-        <a class="btn btn-white reveal" style="--d:3" href="#cau-chuyen-gia-dinh">Câu chuyện ETHOS ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · BA LỐI VÀO -->
-<section class="paths" id="cu-tru">
-  <img class="paths-bg-bottom" src="assets/img/castle-mist.jpg" alt="">
-  <div class="paths-bg-right"><img src="assets/img/venice.jpg" alt="" data-speed="-0.05"></div>
-  <div class="paths-head">
-    <div class="reveal">
-      <h2 class="h-xl dark">BA LỐI VÀO,<br><em class="gold-d">CHO MỖI GIA ĐÌNH.</em></h2>
-      <a class="btn btn-ink" href="#quoc-tich">Xem lộ trình <span>→</span></a>
-    </div>
-    <p class="paths-lead reveal" style="--d:1">Giải pháp cho cả gia đình, từ cư trú tới di sản. Ethos chia lộ trình theo người đứng tên hồ sơ, không theo gói bán sẵn.</p>
-  </div>
-  <div class="paths-cards">
-    <a class="path-card reveal" style="--d:0" href="#lien-he">
-      <img src="assets/img/path-1.jpg" alt="">
-      <span class="chip">Chủ doanh nghiệp</span>
-      <div class="pc-body"><i class="plus">+</i><h3>Giữ doanh nghiệp ở nhà,<br>thêm nơi ở cho gia đình</h3><p>Lộ trình cư trú không buộc Quý khách rời công việc.</p></div>
-    </a>
-    <a class="path-card off reveal" style="--d:1" href="#lien-he">
-      <img src="assets/img/path-2.jpg" alt="">
-      <span class="chip">Doanh nhân quốc tế</span>
-      <div class="pc-body"><i class="plus">+</i><h3>Một hộ chiếu<br>mở thêm thị trường</h3><p>Quốc tịch thứ hai cho người đi lại nhiều.</p></div>
-    </a>
-    <a class="path-card reveal" style="--d:2" href="#lien-he">
-      <img src="assets/img/path-3.jpg" alt="">
-      <span class="chip">Gia đình nhiều thế hệ</span>
-      <div class="pc-body"><i class="plus">+</i><h3>Ông bà, bố mẹ<br>và các con cùng đi</h3><p>Một hồ sơ cho ba thế hệ, không ai bị bỏ lại.</p></div>
-    </a>
-    <a class="path-card gold off reveal" style="--d:3" href="#private">
-      <svg class="pc-pattern"><use href="#emblem"/></svg>
-      <span class="chip solid">Ethos Private</span>
-      <div class="pc-body"><svg class="ico36"><use href="#emblem"/></svg><h3>Một cửa riêng<br>cho tài sản lớn</h3><p>Đội ngũ riêng, lịch hẹn riêng, không công cụ ước tính.</p></div>
-    </a>
-  </div>
-</section>
-
-<!-- 04 · CHỌN NƠI, ĐẶT NHÀ -->
-<section class="places" id="quoc-tich">
-  <div class="places-bg"><img src="assets/img/family-walk.jpg" alt="" data-speed="-0.06"></div>
-  <div class="places-top reveal">
-    <p class="places-kicker">Một nơi ở mới,<br>chỉ cách một chuyến bay</p>
-    <span class="label">CƯ TRÚ · QUỐC TỊCH</span>
-    <div class="arrows"><button class="circle-sm" data-places-prev aria-label="Nước trước">←</button><button class="circle-sm" data-places-next aria-label="Nước sau">→</button></div>
-  </div>
-  <div class="places-left reveal">
-    <h2 class="h-xl md">CHỌN NƠI,<br><em>ĐẶT NHÀ</em></h2>
-    <p>Quốc tịch, định cư &amp; Golden Visa, bất động sản quốc tế. Ethos so sánh mọi chương trình theo đúng nhu cầu của gia đình.</p>
-    <a class="btn btn-white" href="#song-o-chau-au">Xem các nước <span>→</span></a>
-  </div>
-  <div class="places-media reveal" style="--d:1">
-    <video class="is-active" src="assets/video/desk.mp4" poster="assets/img/desk-map.jpg" autoplay muted loop playsinline aria-label="Bàn làm việc với bản đồ thế giới và hộ chiếu"></video>
-    <img src="assets/img/greece.jpg" alt="Hy Lạp">
-    <img src="assets/img/hungary.jpg" alt="Hungary">
-    <img src="assets/img/office-malta.jpg" alt="Malta">
-    <img src="assets/img/venice.jpg" alt="Ý">
-  </div>
-  <div class="places-tabs" role="tablist">
-    <button class="is-active" role="tab"><span>01&nbsp;&nbsp;Hy Lạp</span><i><b></b></i></button>
-    <button role="tab"><span>02&nbsp;&nbsp;Hungary</span><i><b></b></i></button>
-    <button role="tab"><span>03&nbsp;&nbsp;Malta</span><i><b></b></i></button>
-    <button role="tab"><span>04&nbsp;&nbsp;Ý</span><i><b></b></i></button>
-  </div>
-</section>
-
-<!-- 05 · SỐNG Ở CHÂU ÂU -->
-<section class="europe" id="song-o-chau-au">
-  <img class="europe-landmarks" src="assets/img/landmarks.png" alt="" data-speed="0.08">
-  <div class="europe-labels">
-    <span class="europe-song reveal">SỐNG Ở</span>
-    <span class="label small reveal">AN TOÀN · THONG THẢ · DÀI LÂU</span>
-  </div>
-  <div class="europe-stage">
-    <div class="big-word" data-ink="1552" data-left="64">CHÂU ÂU</div>
-    <div class="europe-photo">
-      <img src="assets/img/villa.jpg" alt="Lâu đài giữa rừng thu châu Âu" data-speed="-0.06">
-      <div class="big-word overlay" data-ink="1552" data-left="64" aria-hidden="true">CHÂU ÂU</div>
-    </div>
-  </div>
-  <svg class="europe-ethos" viewBox="0 0 915 126" aria-hidden="true"><use href="#ethos-word"/></svg>
-  <div class="europe-note reveal"><svg class="ico36"><use href="#emblem"/></svg><p>Định nghĩa lại<br>một nơi ở</p></div>
-  <p class="europe-lead" data-words>Mỗi nơi ở là một lựa chọn có chủ ý. Ethos không chỉ lo hồ sơ, chúng tôi cùng gia đình chọn nơi sống, nơi học và nơi giữ tài sản.</p>
-  <div class="europe-track" data-track>
-    <figure class="reveal" style="--d:0"><div class="img-wrap"><img src="assets/img/greece.jpg" alt="Hy Lạp"></div><figcaption><b>HY LẠP · GOLDEN VISA</b><span>Từ 250.000 EUR · Cả gia đình · Không yêu cầu ngày ở.</span></figcaption></figure>
-    <figure class="reveal" style="--d:1"><div class="img-wrap"><img src="assets/img/france.jpg" alt="Pháp"></div><figcaption><b>PHÁP · KINH ĐÔ THỜI TRANG</b><span>Thị thực dài hạn cho cả gia đình, sống giữa trung tâm văn hoá châu Âu</span></figcaption></figure>
-    <figure class="reveal" style="--d:2"><div class="img-wrap"><img src="assets/img/hungary.jpg" alt="Hungary"></div><figcaption><b>HUNGARY · GUEST INVESTOR</b><span>Thường trú EU cho cả gia đình, cửa vào khối Schengen.</span></figcaption></figure>
-    <figure class="reveal" style="--d:3"><div class="img-wrap"><img src="assets/img/office-malta.jpg" alt="Malta" style="object-position:50% 70%"></div><figcaption><b>MALTA · THƯỜNG TRÚ</b><span>Thường trú vĩnh viễn, tiếng Anh là ngôn ngữ chính thức.</span></figcaption></figure>
-  </div>
-  <div class="europe-dots" data-track-dots><i class="is-active"></i><i></i><i></i><i></i></div>
-  <div class="arrows europe-arrows"><button class="circle-sm" data-track-prev aria-label="Trước">←</button><button class="circle-sm" data-track-next aria-label="Sau">→</button></div>
-</section>
-
-<!-- 06 · VÌ SAO CHỌN ETHOS -->
-<section class="why">
-  <div class="why-bg"><img src="assets/img/meeting-room.jpg" alt="" data-speed="-0.07"></div>
-  <div class="why-head reveal">
-    <h2 class="h-xl md dark">VÌ SAO CHỌN<br>ETHOS?</h2>
-    <p>Bốn bước, một người phụ trách. Thời hạn và chi phí được nói trước, ghi bằng văn bản.</p>
-    <a class="btn btn-ink" href="#lien-he">Xem các nước <span>→</span></a>
-  </div>
-  <ol class="why-cards">
-    <li class="glass reveal" style="--d:0"><b>1.</b><h3>Lắng nghe</h3><p>Một buổi trò chuyện riêng về gia đình, mục tiêu và tài sản. Không bảng giá, không gói bán sẵn. Ethos hỏi ai sẽ đi cùng, con học ở đâu, tài sản cần giữ thế nào.</p></li>
-    <li class="glass reveal" style="--d:1"><b>2.</b><h3>Thẩm định trước tiên</h3><p>Sàng lọc tuân thủ và nguồn tiền trước khi nộp bất kỳ hồ sơ nào lên chính phủ, để gia đình không mất thời gian cho một lộ trình không phù hợp.</p></li>
-    <li class="glass reveal" style="--d:2"><b>3.</b><h3>Phí minh bạch</h3><p>Một khoản phí cố định, ghi bằng văn bản. Không hoa hồng ẩn, không phát sinh giữa chừng. Luật sư đối tác ở nước sở tại làm việc trực tiếp với gia đình.</p></li>
-    <li class="glass reveal" style="--d:3"><b>4.</b><h3>Gắn bó trọn đời</h3><p>Gia hạn, nhà ở, trường học và những lần chuyển nơi ở sau này vẫn cùng một người tư vấn đã gặp gia đình từ ngày đầu.</p></li>
-  </ol>
-</section>
-
-<!-- 08 · MẠNG LƯỚI -->
-<section class="network">
-  <div class="split-head">
-    <h2 class="h-xl reveal">HIỆN DIỆN TẠI 5 NƠI,<br><em>1 MẠNG LƯỚI ĐỐI TÁC</em></h2>
-    <div class="split-desc reveal" style="--d:1">
-      <p>Ethos làm việc cùng các đơn vị pháp lý, tài chính và bất động sản tại Thụy Sĩ, Áo, Hungary, Malta, Pháp, Síp, Tây Ban Nha và Latvia.</p>
-      <a class="btn btn-ink" href="#lien-he">Kết nối với Ethos <span>→</span></a>
-    </div>
-  </div>
-  <div class="offices">
-    <article class="office reveal" style="--d:0"><img src="assets/img/office-hanoi.jpg" alt=""><div class="o-top"><span class="chip glassy">Hiện diện</span><span>01</span></div><div class="o-bot"><h3>Hà Nội</h3><span>VIỆT NAM</span></div></article>
-    <article class="office reveal" style="--d:1"><img src="assets/img/office-hcm.jpg" alt=""><div class="o-top"><span class="chip glassy">Hiện diện</span><span>02</span></div><div class="o-bot"><h3>TP. Hồ Chí Minh</h3><span>VIỆT NAM</span></div></article>
-    <article class="office reveal" style="--d:2"><img src="assets/img/office-budapest.jpg" alt=""><div class="o-top"><span class="chip glassy">Hiện diện</span><span>03</span></div><div class="o-bot"><h3>Hungary</h3><span>CHÂU ÂU</span></div></article>
-    <article class="office reveal" style="--d:3"><img src="assets/img/office-turkey.jpg" alt=""><div class="o-top"><span class="chip glassy">Hiện diện</span><span>04</span></div><div class="o-bot"><h3>Thổ Nhĩ Kỳ</h3><span>TURKEY</span></div></article>
-    <article class="office reveal" style="--d:4"><img src="assets/img/office-dubai.jpg" alt=""><div class="o-top"><span class="chip glassy">Hiện diện</span><span>05</span></div><div class="o-bot"><h3>Dubai</h3><span>UAE</span></div></article>
-  </div>
-  <div class="partners reveal">
-    <p>ĐỐI TÁC PHÁP LÝ, TÀI CHÍNH VÀ BẤT ĐỘNG SẢN</p>
-    <div class="partners-strip"><div class="partners-track"><img src="assets/img/partners.png" alt="Erste Group, Corrieri Cilia, Bekes Partners, MBH Bank, Wiener Privatbank, Concorde, Forestay Group"><img src="assets/img/partners.png" alt="" aria-hidden="true"></div></div>
-  </div>
-</section>
-
-<!-- 09 · CÂU CHUYỆN GIA ĐÌNH -->
-<section class="stories" id="cau-chuyen-gia-dinh">
-  <div class="stories-bg"><img src="assets/img/family-sunset.jpg" alt="" data-speed="-0.08"></div>
-  <h2 class="stories-words" aria-label="Những câu chuyện của các gia đình">
-    <span class="w w1" data-run="left" aria-hidden="true">NHỮNG CÂU</span>
-    <span class="w w2" data-run="right" aria-hidden="true">CHUYỆN</span>
-    <span class="w w3" data-run="left" aria-hidden="true">CỦA CÁC</span>
-    <span class="w w4" data-run="right" aria-hidden="true">GIA ĐÌNH</span>
-  </h2>
-  <blockquote class="quote-card reveal">
-    <div><span class="qmark">“</span><p>Lần đầu gặp, không ai nói về giá. Họ hỏi về các con.</p></div>
-    <footer>GIA ĐÌNH CHỊ H.<br>Hà Nội → Hy Lạp</footer>
-  </blockquote>
-  <div class="stories-side reveal" style="--d:1">
-    <p><b>Tiếp theo</b><br>Anh T. · TP.HCM → Hungary</p>
-    <small>Ẩn danh, đăng khi<br>gia đình đồng ý</small>
-  </div>
-</section>
-
-<!-- 10 · ETHOS PRIVATE -->
-<section class="private pat" id="private">
-  <div class="private-bg"><img src="assets/img/private.jpg" alt="" data-speed="-0.06"></div>
-  <h2 class="h-xl reveal">ETHOS PRIVATE,<br><em>MỘT CỬA RIÊNG</em></h2>
-  <p class="private-side reveal" style="--d:1">Dành cho gia đình<br>có tài sản lớn.<br>LỊCH HẸN RIÊNG</p>
-  <div class="private-word" data-ink="1552" data-left="64" aria-hidden="true">PRIVATE</div>
-  <form class="private-form reveal" onsubmit="event.preventDefault();this.classList.add('sent')">
-    <p>Thông tin của bạn được bảo mật nghiêm ngặt và không bao giờ được chia sẻ.</p>
-    <div class="fields">
-      <label><span>Họ và tên</span><input name="name" autocomplete="name" required></label>
-      <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label><span>Nơi cư trú</span><input name="city" autocomplete="address-level2"></label>
-    </div>
-    <button class="btn btn-rust" type="submit">Gửi yêu cầu riêng <span>→</span></button>
-    <p class="form-ok" role="status">Cảm ơn Quý khách. Ethos sẽ liên hệ trong giờ làm việc.</p>
-  </form>
-</section>
-
-<!-- 11 · KIẾN THỨC -->
-<section class="knowledge" id="kien-thuc">
-  <div class="split-head">
-    <h2 class="h-xl dark sm reveal">KIẾN THỨC,<br><em class="gold-d">ĐỂ QUYẾT ĐỊNH VỮNG VÀNG</em></h2>
-    <div class="split-desc reveal" style="--d:1">
-      <p>Cập nhật mới nhất về định cư, quốc tịch, đầu tư và thị trường, từ chuyên gia Ethos. Mỗi bài dẫn tới đúng chương trình liên quan.</p>
-      <a class="btn btn-ink" href="#kien-thuc">Tất cả bài viết <span>→</span></a>
-    </div>
-  </div>
-  <div class="chips reveal" role="tablist">
-    <button class="is-active">Tất cả</button><button>Định cư</button><button>Quốc tịch</button><button>Đầu tư</button><button>Thị trường</button><button>Hướng dẫn</button>
-  </div>
-  <div class="articles">
-    <a class="feature reveal" href="#kien-thuc">
-      <img src="assets/img/article-featured.jpg" alt="">
-      <div class="f-top"><span class="chip gold">Nổi bật</span><span class="chip glassy">Thị trường</span></div>
-      <div class="f-bot"><h3>Tây Ban Nha: vì sao nền kinh tế tăng trưởng nhanh nhất EU là lựa chọn chiến lược</h3><p>28/09/2026&nbsp;&nbsp;·&nbsp;&nbsp;7 phút đọc&nbsp;&nbsp;·&nbsp;&nbsp;Đọc bài&nbsp;&nbsp;→</p></div>
-    </a>
-    <div class="article-list">
-      <a class="article reveal" style="--d:1" href="#kien-thuc"><div class="img-wrap"><img src="assets/img/article-1.jpg" alt=""></div><div><span class="cat">ĐỊNH CƯ</span><h3>Síp: thường trú EU một lần là xong cho gia đình nói tiếng Anh</h3><small>18/09/2026 · 6 phút đọc</small></div></a>
-      <a class="article reveal" style="--d:2" href="#kien-thuc"><div class="img-wrap"><img src="assets/img/article-2.jpg" alt=""></div><div><span class="cat">QUỐC TỊCH</span><h3>Quốc tịch Thổ Nhĩ Kỳ qua bất động sản: nhanh, nhưng cần thẩm định kỹ</h3><small>10/09/2026 · 7 phút đọc</small></div></a>
-      <a class="article reveal" style="--d:3" href="#kien-thuc"><div class="img-wrap"><img src="assets/img/article-3.jpg" alt=""></div><div><span class="cat">SỰ KIỆN</span><h3>Gặp gỡ riêng: Định cư châu Âu 2027</h3><small>14/11 · TP. Hồ Chí Minh · Theo thư mời</small></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- 12 · LIÊN HỆ & CHÂN TRANG -->
-<section class="contact" id="lien-he">
-  <div class="contact-card reveal">
-    <div class="contact-media">
-      <div class="img-wrap"><img src="assets/img/contact.jpg" alt="Chuyên viên tư vấn Ethos"></div>
-      <svg class="contact-emblem"><use href="#emblem"/></svg>
-    </div>
-    <div class="contact-body">
-      <h2 class="h-xl dark xs">BẮT ĐẦU,<br><em class="gold-d">BẰNG MỘT CUỘC<br>TRÒ CHUYỆN</em></h2>
-      <p>Một buổi gặp riêng, không ràng buộc. Ethos lắng nghe câu chuyện của gia đình trước khi nói đến bất kỳ chương trình nào.</p>
-      <div class="quick">
-        <a href="tel:+84915555655">HOTLINE<b>(+84) 91 5555 655</b></a>
-        <a href="mailto:cs@ethos.com.vn">EMAIL<b>cs@ethos.com.vn</b></a>
-      </div>
-      <a class="btn btn-rust" href="tel:+84915555655">Đặt lịch tư vấn <span>→</span></a>
-    </div>
-  </div>
-</section>
-<footer class="site-footer">
-  <svg class="footer-ethos" viewBox="0 0 915 126" aria-hidden="true"><use href="#ethos-word"/></svg>
-  <div class="footer-row">
-    <div class="footer-brand"><img src="assets/img/logo-white.png" alt="Ethos" width="120" height="72"><p>Thế giới là nhà · Tài sản là toàn cầu · Di sản là truyền đời</p></div>
-    <div class="footer-cols">
-      <div><h4>CHƯƠNG TRÌNH</h4><a href="#cu-tru">Cư trú</a><a href="#quoc-tich">Quốc tịch</a><a href="#song-o-chau-au">So sánh</a><a href="#lien-he">Ước tính chi phí</a></div>
-      <div><h4>ETHOS</h4><a href="#top">Về Ethos</a><a href="#private">Ethos Private</a><a href="#cau-chuyen-gia-dinh">Câu chuyện khách hàng</a><a href="#lien-he">Tuyển dụng</a></div>
-      <div><h4>KIẾN THỨC</h4><a href="#kien-thuc">Bài viết</a><a href="#kien-thuc">The Legacy Salon</a><a href="#kien-thuc">Câu hỏi thường gặp</a></div>
-    </div>
-  </div>
-  <p class="legal">CÔNG TY CỔ PHẦN TƯ VẤN QUỐC TỊCH ETHOS (ETHOS., JSC)&nbsp;&nbsp;·&nbsp;&nbsp;MSDN 0108010331, cấp ngày 04/10/2017 tại Hà Nội&nbsp;&nbsp;·&nbsp;&nbsp;© 2026 Ethos. Bảo lưu mọi quyền</p>
-</footer>
-
+<main class="grid">
+  <a class="demo" href="v1/index.html">
+    <div class="thumb"><img src="v1.jpg" alt="Demo V1 home page"></div>
+    <div class="meta"><div><b>Demo V1</b><span>Revision 05/12 · uppercase headings, rounded cards</span></div><span class="go">Open demo →</span></div>
+  </a>
+  <a class="demo" href="v2/index.html">
+    <div class="thumb"><img src="v2.jpg" alt="Demo V2 home page"></div>
+    <div class="meta"><div><b>Demo V2</b><span>Concept V2 · mixed-case headings, square frames</span></div><span class="go">Open demo →</span></div>
+  </a>
 </main>
-
-<script src="assets/js/vendor/lenis.min.js"></script>
-<a class="to-top" href="#top" aria-label="Lên đầu trang">↑</a>
-<script src="assets/js/main.js"></script>
 </body>
 </html>
