@@ -76,15 +76,20 @@
   const countUp = el => {
     const to = +el.dataset.count, pad = +(el.dataset.pad || 0), suf = el.dataset.suffix || '';
     if (reduce) return;
-    const t0 = performance.now(), d = 1600;
+    const from = +(el.dataset.from || 0), t0 = performance.now(), d = 2400;
     const step = t => {
-      const p = Math.min(1, (t - t0) / d), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      const p = Math.min(1, (t - t0) / d), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
       el.textContent = String(v).padStart(pad, '0') + suf;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
-  
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach((el, i) => setTimeout(() => countUp(el), i * 150));
+  }), { threshold: 0.3 });
+  $$('.stats-row').forEach(el => cio.observe(el));
 
   /* ---------- 5. Chữ lớn vừa khít bề ngang thiết kế (font dự phòng có độ rộng khác) ---------- */
   // Chữ lớn khớp mép nét chữ (không phải mép hộp chữ) với lề thiết kế hai bên

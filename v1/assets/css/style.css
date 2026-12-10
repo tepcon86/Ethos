@@ -827,3 +827,88 @@ section{position:relative;overflow:hidden}
 .stats-row b{font-weight:400}
 @media (min-width:1100px){.paths-lead{font-size:2.4rem;line-height:1.35}}
 @media (min-width:1100px){.paths{height:137.7rem}}
+
+/* ===== 10/12 · cập nhật theo Figma Concept V1 (cấu trúc mới, giữ UI V1) ===== */
+.hero-title em{font-style:italic}
+@media (min-width:1100px){.hero-title{font-size:7.6rem}.hero-caption{width:60rem;bottom:8.6rem;line-height:1.3;color:rgba(255,255,255,.92)}}
+/* Ba lối vào: 3 thẻ + tag */
+@media (min-width:1100px){
+  .paths{height:132rem}
+  .paths-lead{top:43.8rem;left:85.2rem;width:68rem;font-family:var(--serif);font-size:3.2rem;line-height:1.3}
+  .paths-cards{left:23.7rem;top:63.6rem;gap:4.8rem}
+  .path-card.off{margin-top:12.3rem}
+  .path-card:nth-child(3){margin-top:.3rem}
+}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.pc-tags span{font-size:max(11px,1.2rem);padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,.7);border-radius:1.6rem;color:#fff;white-space:nowrap}
+/* Listen first: hoàng hôn vàng */
+.about{background:#d5a055}
+.about-bg{opacity:1;top:0;height:100%}
+.about-inner .h-xl em{color:#f3efe9}
+.about-card{background:linear-gradient(150deg,#927145 0%,#6b4f2e 100%)}
+/* Dịch vụ (UI V1: bo 24, chữ hoa) */
+.services{position:relative;background:#fff;color:var(--ink);padding:17.6rem 6.4rem 14.4rem}
+.eyebrow-s{font-size:max(11px,1.2rem);letter-spacing:.02em;color:var(--gold-d);margin-bottom:1.6rem}
+.services-head{padding-bottom:7.2rem;border-bottom:1px solid rgba(24,44,48,.12)}
+.svc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem;margin-top:6.4rem;align-items:end}
+.svc{display:block;color:var(--ink)}
+.svc-img{height:47.6rem;overflow:hidden;border-radius:2.4rem}
+.svc.low .svc-img{height:42rem}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out)}
+.svc:hover .svc-img img{transform:scale(1.04)}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:1.1;margin-top:2.8rem}
+.svc p{margin-top:1.6rem;font-size:max(13px,1.4rem);line-height:1.55;color:rgba(24,44,48,.75);max-width:36rem}
+.svc span{display:inline-block;margin-top:2rem;font-size:max(12px,1.3rem);color:var(--gold-d);transition:color .6s}
+.svc:hover span{color:var(--ink)}
+/* A place, a home: nền giấy vàng */
+.places{background:#d5a055;color:var(--ink)}
+.places-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top}
+.places-left .h-xl{color:var(--ink)}
+.places-left p{color:rgba(24,44,48,.85)}
+.places-media{background:#c8954f}
+.places-tabs button{color:rgba(24,44,48,.45)}
+.places-tabs button.is-active,.places-tabs button:hover{color:var(--ink)}
+.places-tabs i{background:rgba(24,44,48,.18)}
+.places-tabs b{background:var(--ink)}
+/* Khoảng nghỉ: trích dẫn + 4 số */
+.breather{position:relative;height:55.4rem;background:var(--sand);color:var(--ink)}
+.breather .stats-quote{top:12.4rem}
+.breather .stats-row{top:33.6rem}
+.breather .stats-row b{font-variant-numeric:lining-nums}
+.footer-cols a.f-hot{margin-top:1.6rem}
+@media (max-width:1099px){
+  .hero-caption{width:auto}
+  .paths-lead{font-size:2.2rem}
+  .about{background:#c98f45}
+  .services{padding:8rem var(--pad)}
+  .services-head{padding-bottom:4rem}
+  .svc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2rem 1.6rem;margin-top:4rem}
+  .svc-img,.svc.low .svc-img{height:auto;aspect-ratio:370/440;border-radius:1.6rem}
+  .svc h3{font-size:2.6rem;margin-top:1.6rem}
+  .breather{height:auto;padding:8rem var(--pad)}
+}
+.about-bg{top:-6%;height:112%}
+.hero-caption{font-family:var(--font)}
+@media (min-width:1100px){.hero-caption{font-size:max(15px,2.4rem);line-height:1.3}}
+@media (max-width:1099px){.hero-caption{font-size:1.35rem;line-height:1.45;max-width:none!important;left:var(--pad)}}
+.path-card:nth-child(3)::after{background:linear-gradient(180deg,rgba(24,44,48,0) 0%,rgba(24,44,48,.85) 100%)}
+@media (min-width:1100px){.paths-lead{top:41.6rem}}
+@media (max-width:1099px){.breather .stats-quote,.breather .stats-row{top:auto}.breather .stats-row{margin-top:4rem}}
+@media (max-width:1099px){.about-card{width:auto}}
+@media (max-width:1099px){.places-full{opacity:.35}}
+/* 10/12 comment: thẻ "It begins with" nền trắng mờ, chữ đậm, logo màu brand */
+.about-card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 2rem 5rem -2.4rem rgba(60,40,10,.35)}
+.about-card .ico36{color:var(--gold-d)}
+.about-card h3{color:var(--ink)}
+.about-card p{color:rgba(24,44,48,.8)}
+.about-card .link-arrow{color:var(--ink)}
+.f-bot h3,.article h3{font-weight:500}
+/* 10/12 comment: chip + tag trên 3 thẻ Three ways in: nền trắng mờ, bỏ viền */
+.path-card .chip,.pc-tags span{border:0;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* 12-10 comments */
+.private-side{font-weight:400}
+.about-inner .h-xl,.about-inner .h-xl span,.about-inner .h-xl em{color:var(--ink)}
+.stats-row b{font-variant-numeric:tabular-nums lining-nums}
+@media (min-width:1100px){.hero-title{font-size:6.8rem}}
+.quote-card{border-radius:1.6rem}

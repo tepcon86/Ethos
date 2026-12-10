@@ -356,3 +356,88 @@
 .v-network .offices::-webkit-scrollbar{display:none}
 .v-network .office{flex:0 0 34.5rem;scroll-snap-align:start}
 @media (max-width:1099px){.v-network .offices{margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}.v-network .office{flex-basis:26rem;height:32rem}}
+
+/* ===== 10/12 · cập nhật theo Figma Concept V2 (feedback Home) ===== */
+/* Ba lối vào: 3 thẻ, mô tả + tag dịch vụ */
+.v-paths{padding:12.8rem 6.4rem 14.4rem}
+.v-center .v-lead{margin-top:4rem;width:70rem;font-size:max(15px,2rem);line-height:1.5}
+.v-center .btn{margin-top:4rem}
+.v-polaroids{grid-template-columns:repeat(3,37.2rem);justify-content:center;gap:4rem;margin-top:6.4rem}
+.v-pol{padding:2rem 2rem 2.8rem}
+.v-pol h3{font-size:3rem;margin-top:2.4rem}
+.v-pol p{width:30rem;margin-top:1.6rem;font-weight:500;font-size:max(13px,1.4rem);line-height:1.45;color:var(--ink)}
+.v-pol small{display:block;width:30rem;max-width:100%;margin-top:1.6rem;font-size:max(12px,1.3rem);line-height:1.5;color:rgba(24,44,48,.62)}
+.v-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:2rem}
+.v-tags a{background:#f3efe9;color:var(--gold-d);font-size:max(11px,1.2rem);letter-spacing:.02em;padding:.6rem 1rem;transition:background-color .6s,color .6s}
+.v-tags a:hover{background:var(--gold-d);color:#fff}
+
+/* Listen first: nền hoàng hôn vàng, thẻ vàng đậm */
+.v-about{height:121.8rem;background:#d5a055}
+.v-about-bg{opacity:1}
+.v-about>.v-h em{color:#f3efe9}
+@media (min-width:1100px){.v-about>.v-h{top:15.6rem;left:20.4rem}.v-about-row{inset:39.2rem 0 0 0}.v-about-note{top:40.8rem}}
+.v-about-card{background:linear-gradient(160deg,#927145 0%,#6b4f2e 100%)}
+
+/* Dịch vụ: 4 ô, ảnh so le */
+.v-services{position:relative;background:#fbfaf8;color:var(--ink);padding:17.6rem 6.4rem 14.4rem}
+.eyebrow-s{font-size:max(11px,1.2rem);letter-spacing:.02em;color:var(--gold-d);margin-bottom:1.6rem}
+.v-services-head{padding-bottom:7.2rem;border-bottom:1px solid rgba(24,44,48,.12)}
+.v-svc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem;margin-top:6.4rem;align-items:end}
+.v-svc{display:block;color:var(--ink)}
+.v-svc-img{height:47.6rem;overflow:hidden}
+.v-svc.low .v-svc-img{height:42rem}
+.v-svc-img img{width:100%;height:100%;object-fit:cover;transition:scale 1.6s var(--ease-out)}
+.v-svc:hover .v-svc-img img{scale:1.04}
+.v-svc h3{font-family:var(--serif);font-weight:400;font-size:3.6rem;line-height:1.1;margin-top:2.8rem}
+.v-svc p{margin-top:1.6rem;font-size:max(13px,1.4rem);line-height:1.55;color:rgba(24,44,48,.75);max-width:36rem}
+.v-svc span{display:inline-block;margin-top:2rem;font-size:max(12px,1.3rem);color:var(--gold-d);transition:color .6s}
+.v-svc:hover span{color:var(--ink)}
+
+/* Programmes: ảnh nền ghép sẵn (Venice ngả vàng, mờ dần) */
+.v-places{height:126rem;background:#f3efe9}
+.v-places-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top}
+
+/* Cuối trang tông kem / vàng */
+.v-contact{background:#f3efe9;padding:6.4rem 6.4rem 8rem}
+@media (min-width:1100px){.v-contact-card::after{background:linear-gradient(90deg,rgba(146,113,69,.92) 0%,rgba(146,113,69,.72) 30%,rgba(146,113,69,.25) 55%,rgba(146,113,69,0) 72%)}}
+.v-contact-btn{margin-top:3.2rem}
+.v-footer{background:linear-gradient(180deg,#f8f5f0 0%,#fff 100%);color:var(--ink)}
+.v-footer .footer-ethos{color:var(--gold);opacity:.08}
+.v-footer .footer-brand img{width:19.4rem;height:auto}
+.v-footer .footer-brand p{color:rgba(24,44,48,.6)}
+.v-footer .footer-cols h4{color:var(--gold-d)}
+.v-footer .footer-cols a{color:var(--ink)}
+.v-footer .footer-cols a:hover{color:var(--gold-d)}
+.v-footer .footer-cols a.f-hot{margin-top:1.6rem}
+.v-footer .legal{border-top-color:rgba(24,44,48,.12);color:rgba(24,44,48,.7)}
+
+@media (max-width:1099px){
+  .v-paths{padding:8rem var(--pad) 9.6rem}
+  .v-center .v-lead{width:auto}
+  .v-polaroids{grid-template-columns:minmax(0,1fr);gap:2.4rem;margin-top:4.8rem}
+  .v-pol p,.v-pol small{width:auto}
+  .v-pol h3{font-size:2.6rem}
+  .v-about{height:auto;background:#c98f45}
+  .v-about-bg{object-position:70% 50%}
+  .v-about>.v-h{top:auto;left:auto}
+  .v-services{padding:8rem var(--pad)}
+  .v-services-head{padding-bottom:4rem}
+  .v-svc-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2rem 1.6rem;margin-top:4rem}
+  .v-svc-img,.v-svc.low .v-svc-img{height:auto;aspect-ratio:370/440}
+  .v-svc h3{font-size:2.6rem;margin-top:1.6rem}
+  .v-places{height:auto}
+  .v-places-full{height:60rem;bottom:auto;opacity:.6}
+  .v-contact{padding:4.8rem var(--pad) 6rem}
+  .v-contact-card::after{background:linear-gradient(180deg,rgba(146,113,69,.9) 0%,rgba(146,113,69,.6) 60%,rgba(146,113,69,.3) 100%)}
+}
+.v-stories .v-h em{color:inherit}
+/* 12-10 comment: about card like V1 (white glass, ink text) */
+.v-about-card{background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}
+.v-about-card .ico36{color:var(--gold-d)}
+.v-about-card h3{color:var(--ink)}
+.v-about-card p{color:rgba(24,44,48,.8)}
+.v-about-card .link-arrow{color:var(--ink)}
+/* 12-10 comment: emblem rotates very slowly */
+@keyframes v-emblem-spin{to{transform:rotate(360deg)}}
+.v-about-card .ico36{transform-origin:50% 50%;animation:v-emblem-spin 48s linear infinite}
+@media (prefers-reduced-motion:reduce){.v-about-card .ico36{animation:none}}

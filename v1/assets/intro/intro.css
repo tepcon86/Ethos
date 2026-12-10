@@ -1,0 +1,41 @@
+/* Ethos intro (chạy 1 lần mỗi phiên, bỏ qua khi reduced-motion) */
+#ethos-intro{display:none}
+html.intro-on{overflow:hidden}
+html.intro-on #ethos-intro{display:block;position:fixed;inset:0;z-index:9999;--em:#182c30;--em2:#0f1d20;--sand:#f3efe9;--gold:#d5a055;--ink:#182c30;color-scheme:dark;background:var(--em2);color:var(--sand);font:16px/1.55 var(--font,"Plus Jakarta Sans",system-ui,sans-serif);opacity:1;transition:opacity 1.2s cubic-bezier(.22,.61,.36,1)}
+#ethos-intro.gone{opacity:0!important;pointer-events:none}
+#ethos-intro *{box-sizing:border-box;min-width:0}
+#ethos-intro button{font:inherit;cursor:pointer}
+#ethos-intro .ei-serif{font-family:var(--serif,Baskervville,Georgia,serif)}
+#ethos-intro :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ethos-intro .ei-skip{background:none;border:0;color:rgba(243,239,233,.6);padding:10px 8px;font-size:13px;letter-spacing:.04em;min-height:44px;transition:color .4s}
+#ethos-intro .ei-skip:hover{color:var(--sand)}
+#ethos-intro #scene{position:fixed;inset:0;background:radial-gradient(80% 70% at 50% 42%,var(--em) 0%,var(--em2) 72%)}
+#ethos-intro #map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ethos-intro #warm{position:absolute;inset:0;background:var(--tex,#d9b06a) center/cover;opacity:0;pointer-events:none;transition:opacity .9s ease}
+#ethos-intro.warm #warm{opacity:1}
+#ethos-intro #intro{position:fixed;inset:0;z-index:5;transition:opacity .6s ease,visibility 0s linear .6s}
+#ethos-intro.out #intro{opacity:0;visibility:hidden}
+#ethos-intro .ei-top{position:absolute;top:0;right:0;display:flex;padding:18px max(4vw,18px);opacity:0;animation:ei-up 1s ease 2s forwards}
+#ethos-intro .ei-lang button{background:none;border:0;color:rgba(233,220,195,.5);padding:10px 8px;font-size:13px;min-width:44px;min-height:44px}
+#ethos-intro .ei-lang button[aria-pressed=true]{color:var(--sand)}
+#ethos-intro .ei-lang span{color:rgba(233,220,195,.25);align-self:center}
+#ethos-intro .ei-lw{position:absolute;left:max(4vw,18px);top:28px;margin:0}
+#ethos-intro .ei-lg{display:block;height:24px;width:auto;overflow:visible}
+#ethos-intro .ei-mk{transform-box:fill-box;transform-origin:50% 50%}
+#ethos-intro #lw .ei-mk{opacity:0;animation:ei-symIn 1.2s cubic-bezier(.3,.5,.2,1) forwards,ei-symFly .55s cubic-bezier(.55,0,.25,1) 1.2s forwards}
+@keyframes ei-symIn{from{opacity:0;transform:translate(var(--mx),var(--my)) scale(calc(var(--ms)*.85)) rotate(-90deg)}to{opacity:1;transform:translate(var(--mx),var(--my)) scale(var(--ms)) rotate(0)}}
+@keyframes ei-symFly{from{opacity:1;transform:translate(var(--mx),var(--my)) scale(var(--ms)) rotate(0)}to{opacity:1;transform:translate(0,0) scale(1) rotate(45deg)}}
+#ethos-intro #lw .ei-wd{clip-path:inset(0 100% 0 0);animation:ei-wipe .9s cubic-bezier(.5,0,.2,1) 1.7s forwards}
+@keyframes ei-wipe{to{clip-path:inset(0 0 0 0)}}
+#ethos-intro .ei-line{position:absolute;left:max(4vw,18px);bottom:max(5vh,28px);margin:0;max-width:min(46vw,560px);font-size:clamp(15px,1.35vw,18px);line-height:1.45;color:rgba(233,220,195,.88);font-style:italic}
+#ethos-intro .ei-w{display:inline-block;opacity:0;animation:ei-up 1s cubic-bezier(.2,.6,.2,1) forwards;white-space:pre}
+#ethos-intro .ei-w1{animation-delay:2.1s}#ethos-intro .ei-w2{animation-delay:2.5s}#ethos-intro .ei-w3{animation-delay:2.9s}
+#ethos-intro .ei-go{position:absolute;right:max(4vw,18px);bottom:max(5vh,28px);text-align:right;opacity:0;animation:ei-up .9s ease 3.2s forwards}
+#ethos-intro .ei-enter{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 0 0 6px;border:0;background:none;color:var(--gold);font-size:15px;letter-spacing:.02em}
+#ethos-intro .ei-enter i{display:block;width:22px;height:1px;background:currentColor;position:relative;transition:width .4s}
+#ethos-intro .ei-enter i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+#ethos-intro .ei-enter:hover i{width:34px}
+#ethos-intro .ei-bar{display:block;width:100%;height:1px;margin-top:2px;background:rgba(200,162,90,.22);overflow:hidden}
+#ethos-intro .ei-bar b{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@keyframes ei-up{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (max-width:600px){#ethos-intro .ei-w{white-space:normal;display:inline}#ethos-intro .ei-line{max-width:58vw;bottom:82px;font-size:14px}#ethos-intro .ei-go{bottom:82px}#ethos-intro .ei-enter{font-size:14px}}

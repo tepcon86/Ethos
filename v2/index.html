@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ethos · Demo V2</title>
+<title>Ethos · The world is home, assets are global</title>
 <meta name="description" content="Ethos advises families on residence, citizenship and investment, with a roadmap for the whole family.">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/v2.css">
+<script>(function(){var h=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection||{},l=c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''),seen=false;try{seen=sessionStorage.getItem('ethos_intro_seen')==='1'}catch(e){}if(!r&&!l&&!seen)h.classList.add('intro-on')})()</script>
+<link rel="stylesheet" href="assets/intro/intro.css">
 </head>
 <body>
+<!-- INTRO (1 lần mỗi phiên) -->
+<div id="ethos-intro" role="dialog" aria-label="Ethos intro">
+<div id="scene" aria-hidden="true"><canvas id="map"></canvas><div id="warm"></div></div>
+<section id="intro" aria-label="Ethos intro">
+  <div class="ei-top"><button class="ei-skip" id="intro-skip" type="button">Skip intro</button></div>
+  <div class="ei-lw" id="lw"><svg class="ei-lg" viewBox="0 0 453.54 81.02" role="img" aria-label="Ethos"><g class="ei-mk" fill="#927145"><path d="M81,28.49l-10-10-.62.62L72,35.34l-4.21,4.21-4-.52L45.2,36.88,53,29.09l10,.73.82.07.67-.67h0L51.82,16.57h0l-.67.67.09,1.11.7,9.7-7.79,7.79L42,17.2l-.52-4L45.68,9l16.25,1.59.62-.62-10-10-12,12-12-12-10,10,.61.62L35.34,9l4.21,4.2-.52,4L36.88,35.83,29.1,28l.7-9.7.09-1.11-.67-.67h0L16.57,29.21h0l.68.67.83-.07,10-.73,7.79,7.79L17.2,39l-4,.52L9,35.34l1.59-16.25L10,18.47l-10,10,12,12-12,12,10,10,.61-.62L9,45.68l4.2-4.21,4,.52,18.63,2.15L28,51.93l-10-.73-.83-.06-.68.67h0L29.21,64.45h0l.67-.67L29.8,62.7,29.1,53l7.78-7.79L39,63.82l.52,4L35.34,72l-16.25-1.6-.61.62,10,10,12-12,12,12,10-10-.62-.62L45.68,72l-4.21-4.21.52-4,2.15-18.63L51.93,53l-.7,9.72-.09,1.09.67.67h0L64.45,51.82h0l-.67-.67L63,51.2l-10,.73-7.79-7.79L63.82,42l4-.52L72,45.68l-1.6,16.25.62.62,10-10-12-12Z"/></g><g class="ei-wd" fill="#c0b09b"><path d="M108.1,63V61.46h6.34l4.11-4.11V23.48l-4.11-4.11H108.1V17.8h53.25L162,34.88H161L149.7,19.47H133.91l-3.15,4V37.84h6.83L146.13,28h1.14V49.53h-1.14l-8.54-10.07h-6.83V57.35l3,3.82h14.74L161,46H162V63Z"/><path d="M231.94,17.8V33h-1.1l-9.45-13.65h-9.68v38l4.58,4.11h6.25V63H188.61V61.46H195l4.48-4.11v-38H189.9L180.41,33h-1.15V17.8Z"/><path d="M292,37.41V23.48l-4.1-4.11h-4V17.8h30.68v1.57h-6.25l-4.1,4.11V57.35l4.1,4.11h6.25V63H283.93V61.46h4l4.1-4.11V39.8h-21.8V57.35l4.1,4.11h4V63H247.57V61.46h6.35l4.1-4.11V23.48l-4.1-4.11h-6.35V17.8h30.78v1.57h-4l-4.1,4.11V37.41Z"/><path d="M327,40.46q0-10.35,8.64-17.1t21.95-6.75q13.32,0,21.95,6.8t8.64,17.05q0,10.31-8.64,17t-21.95,6.73q-13.32,0-21.95-6.73T327,40.46Zm30.59-22q-8.44,0-12.53,5.41T341,40.46q0,11.13,4.07,16.51t12.53,5.4q8.44,0,12.48-5.37t4-16.54q0-11.2-4.06-16.6T357.58,18.47Z"/><path d="M407.4,64.23V47.38h1.2q3.81,7.88,9.73,11.53t14.79,3.65q6.63,0,10.5-2.27c2.58-1.51,3.86-3.52,3.86-6a5.47,5.47,0,0,0-2.79-5q-2.79-1.7-11-2.75c-.7-.09-1.71-.2-3-.33Q419,44.86,414.08,42.42a14.26,14.26,0,0,1-5.65-4.63,11.13,11.13,0,0,1-1.89-6.44q0-6.39,5.68-10.57t14.65-4.17a36,36,0,0,1,9.35,1.21,35.47,35.47,0,0,1,8.64,3.61l5.34-4.82h1.2V31.06h-1.2a29,29,0,0,0-10-9.54,27.13,27.13,0,0,0-13.12-3.05q-6.48,0-10,2a6.29,6.29,0,0,0-3.56,5.7q0,5.63,16.94,7.82,4.05.52,6.3.86c5.53.8,9.73,2.4,12.57,4.82a11.9,11.9,0,0,1,4.27,9.54A13.06,13.06,0,0,1,448,60.34q-5.5,4.08-15.1,4.08a40.32,40.32,0,0,1-10-1.22,31,31,0,0,1-8.52-3.51l-5.77,4.54Z"/></g></svg></div>
+  <p class="ei-line ei-serif"><span class="ei-w ei-w1">The world is home</span><span class="ei-w ei-w2"> – <span>Assets are global</span></span><span class="ei-w ei-w3"> – <span>Legacy is generational</span></span></p>
+  <div class="ei-go"><button class="ei-enter" id="enter"><span>Enter</span><i></i></button><span class="ei-bar"><b id="bar"></b></span></div>
+</section>
+</div>
+<script src="assets/intro/intro.js"></script>
 
 
 <!-- Shared symbols -->
@@ -23,10 +36,10 @@
   <a class="brand-h" href="#top" aria-label="Ethos, back to top"><img src="assets/img/logo-horizontal.svg" alt="Ethos" width="194" height="40"></a>
   <nav class="nav-line" aria-label="Main navigation">
     <a href="#about">About Ethos</a>
-    <a href="#residence">Residence</a>
-    <a href="#citizenship">Citizenship</a>
-    <a href="#europe">Investment</a>
-    <a href="#citizenship">Real Estate</a>
+    <a href="#services">Citizenship</a>
+    <a href="#services">Residence</a>
+    <a href="#services">Real Estate</a>
+    <a href="#private">Ethos Private</a>
     <a href="#knowledge">News</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -35,7 +48,7 @@
   <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="mobile-menu" aria-hidden="true">
-  <a href="#about">About Ethos</a><a href="#residence">Residence</a><a href="#citizenship">Citizenship</a><a href="#europe">Investment</a><a href="#citizenship">Real Estate</a><a href="#knowledge">News</a><a href="#contact">Contact</a>
+  <a href="#about">About Ethos</a><a href="#services">Citizenship</a><a href="#services">Residence</a><a href="#services">Real Estate</a><a href="#private">Ethos Private</a><a href="#knowledge">News</a><a href="#contact">Contact</a>
   <a class="btn btn-rust" href="#contact">Book a Consultation</a>
 </div>
 
@@ -54,40 +67,32 @@
       <span class="line"><span>Every family deserves</span></span>
       <span class="line gold"><span>a second horizon</span></span>
     </h1>
-    <a class="sq-btn hero-arrow" href="#stories-intro" aria-label="Scroll down">↗</a>
+    <a class="sq-btn hero-arrow" href="#paths" aria-label="Scroll down">↗</a>
   </div>
   <p class="hero-tagline">The world is home · Assets are global · Legacy is generational</p>
 </section>
 
-<!-- 01b · QUOTE, NUMBERS, PHOTO STRIP -->
-<section class="v-stats" id="stories-intro">
-  <div class="v-quote reveal">
-    <svg class="q-icon"><use href="#quote"/></svg>
-    <p>“They invest in their own future,<br> in their children, and in dreams long held.”</p>
+<!-- 02 · THREE WAYS IN -->
+<section class="v-paths pat" id="paths">
+  <div class="v-center reveal">
+    <h2 class="v-h dark">Three ways in,<br><em>for every family</em></h2>
+    <p class="v-lead">Ethos shapes each pathway around the people named on the file, not around ready-made packages.</p>
+    <a class="btn btn-ink" href="#services">View the pathways <span>→</span></a>
   </div>
-  <ul class="v-nums">
-    <li class="reveal" style="--d:0"><b>17</b><span>Countries</span></li>
-    <li class="reveal" style="--d:1"><b>21</b><span>Programmes</span></li>
-    <li class="reveal" style="--d:2"><b>04</b><span>Offices</span></li>
-    <li class="reveal" style="--d:3"><b>24h</b><span>Response in working hours</span></li>
-  </ul>
-  <div class="v-strip reveal" style="--d:1">
-    <img src="assets/img/story-1.jpg" alt="The H. family">
-    <img src="assets/img/story-2.jpg" alt="Three generations of a family">
-    <img class="big" src="assets/img/story-3.jpg" alt="A client of Ethos">
-    <img src="assets/img/story-4.jpg" alt="A family at home">
-    <img src="assets/img/about-1.jpg" alt="An advisor reviewing a file">
+  <div class="v-polaroids">
+    <article class="v-pol reveal" style="--d:0"><img src="assets/img/v2-path-1-hd.jpg" alt="A family on a sunlit terrace in a European old town"><h3>Business owners</h3><p>Keep the business at home, add a home for the family</p><small>A residence path that does not ask you to leave your work.</small><div class="v-tags"><a href="#services">Residence →</a><a href="#services">Real Estate →</a></div></article>
+    <article class="v-pol reveal" style="--d:1"><img src="assets/img/v2-path-2-hd.jpg" alt="An entrepreneur in a European street"><h3>Global entrepreneurs</h3><p>One passport, more markets</p><small>A second citizenship for those who travel often.</small><div class="v-tags"><a href="#services">Citizenship →</a><a href="#services">Residence →</a></div></article>
+    <article class="v-pol reveal" style="--d:2"><img src="assets/img/v2-path-3-hd.jpg" alt="Three generations of a family walking through a European old town"><h3>Multi-generation families</h3><p>Grandparents, parents and children, together</p><small>One file for three generations, no one left behind.</small><div class="v-tags"><a href="#services">Citizenship →</a><a href="#services">Residence →</a><a href="#services">Real Estate →</a></div></article>
   </div>
 </section>
 
-<!-- 02 · ABOUT -->
+<!-- 03 · ABOUT -->
 <section class="v-about" id="about">
-  <img class="v-about-bg" src="assets/img/about-bg.jpg" alt="">
-  <svg class="v-about-emblem" aria-hidden="true"><use href="#emblem"/></svg>
+  <img class="v-about-bg" src="assets/img/listen-sunset-bg.jpg" alt="">
   <h2 class="v-h reveal">Listen first,<br><em>advise second, for the whole family</em></h2>
   <div class="v-about-row">
     <div class="v-about-col">
-      <img class="reveal" src="assets/img/about-1.jpg" alt="An advisor reviewing a file" style="--d:0;aspect-ratio:400/360">
+      <img class="reveal" src="assets/img/about-1-v2.jpg" alt="An advisor reviewing a family file" style="--d:0;aspect-ratio:400/360">
       <p class="v-about-note reveal" style="--d:1"><span>+</span>Our clients do not buy an immigration service.</p>
     </div>
     <div class="v-about-card reveal" style="--d:1">
@@ -95,37 +100,35 @@
         <svg class="ico36"><use href="#emblem"/></svg>
         <h3>It begins with<br>your family’s story</h3>
         <i class="rule"></i>
-        <p>Operating since 2015, with an official legal presence in Vietnam since 2017, Ethos has built a strong position as an advisor to high-net-worth and ultra-high-net-worth individuals and families (HNWIs and UHNWIs) on their global investment and settlement journeys.</p>
+        <p>Operating since 2017, Ethos has built a strong position as an advisor to high-net-worth and ultra-high-net-worth individuals and families (HNWIs and UHNWIs) on their global investment and settlement journeys.</p>
       </div>
-      <a class="link-arrow" href="#contact">Meet Ethos&nbsp;&nbsp;→</a>
+      <a class="link-arrow" href="#about">About Ethos&nbsp;&nbsp;→</a>
     </div>
     <div class="v-about-col right">
-      <img class="reveal" src="assets/img/about-2.jpg" alt="An Ethos advisor listening to a family" style="--d:2;aspect-ratio:360/380">
-      <a class="v-story-sq reveal" style="--d:3" href="#family-stories">The Ethos<br>story&nbsp;&nbsp;↗</a>
+      <img class="reveal" src="assets/img/listen-facade-warm.jpg" alt="An Ethos advisor listening to a family" style="--d:2;aspect-ratio:360/380">
     </div>
   </div>
 </section>
 
-<!-- 03 · THREE WAYS IN -->
-<section class="v-paths pat" id="residence">
-  <div class="v-center reveal">
-    <h2 class="v-h dark">Three ways in,<br><em>for every family</em></h2>
-    <a class="btn btn-ink" href="#programmes">View the pathways <span>→</span></a>
-    <p class="v-lead">Solutions for the whole family, from residence to legacy. Ethos shapes each pathway around the people named on the application, never around a ready-made package.</p>
+<!-- 04 · SERVICES -->
+<section class="v-services" id="services">
+  <div class="v-services-head reveal">
+    <p class="eyebrow-s">Our services</p>
+    <h2 class="v-h dark">Solutions for the whole family,<br><em>from residence to legacy</em></h2>
   </div>
-  <div class="v-polaroids">
-    <a class="v-pol reveal" style="--d:0" href="#contact"><img src="assets/img/polaroid-business.jpg" alt=""><h3>Business owners</h3><p>Keep the business at home, add a home for the family</p></a>
-    <a class="v-pol reveal" style="--d:1" href="#contact"><img src="assets/img/polaroid-entrepreneur.jpg" alt=""><h3>Global entrepreneurs</h3><p>One passport, more markets</p></a>
-    <a class="v-pol reveal" style="--d:2" href="#contact"><img src="assets/img/path-3.jpg" alt=""><h3>Multi-generation families</h3><p>Grandparents, parents and children, together</p></a>
-    <a class="v-pol reveal" style="--d:3" href="#private"><span class="v-pol-gold"><svg aria-hidden="true"><use href="#emblem"/></svg></span><h3>Ethos Private</h3><p>A private door for significant wealth</p></a>
+  <div class="v-svc-row">
+    <a class="v-svc reveal" style="--d:0" href="#contact"><div class="v-svc-img"><img src="assets/img/svc-citizenship.jpg" alt=""></div><h3>Citizenship</h3><p>A second citizenship in Türkiye, the Caribbean or Europe, with programmes compared side by side.</p><span>Discover Citizenship →</span></a>
+    <a class="v-svc low reveal" style="--d:1" href="#contact"><div class="v-svc-img"><img src="assets/img/svc-residence.jpg" alt=""></div><h3>Residence</h3><p>Residence in Greece, Malta, Cyprus, Hungary, Spain and beyond, for the whole family.</p><span>Discover Residence →</span></a>
+    <a class="v-svc reveal" style="--d:2" href="#contact"><div class="v-svc-img"><img src="assets/img/svc-realestate.jpg" alt=""></div><h3>Real Estate</h3><p>Selected projects that qualify for residence or citizenship, with every cost stated upfront.</p><span>Discover Real Estate →</span></a>
+    <a class="v-svc low reveal" style="--d:3" href="#private"><div class="v-svc-img"><img src="assets/img/svc-private.jpg" alt=""></div><h3>Ethos Private</h3><p>Residence, citizenship and legacy planning for families with significant wealth.</p><span>Discover Ethos Private →</span></a>
   </div>
 </section>
 
-<!-- 04 · CHOOSE A PLACE -->
-<section class="v-places" id="citizenship">
-  <div class="v-places-bg"><img src="assets/img/venice.jpg" alt=""></div>
+<!-- 05 · PROGRAMMES -->
+<section class="v-places" id="programmes-sec">
+  <img class="v-places-full" src="assets/img/v2-places-bg.jpg" alt="">
   <div class="v-places-left reveal">
-    <h2 class="v-h dark">Choose a place,<br><em>make it home</em></h2>
+    <h2 class="v-h dark">A place,<br><em>a home</em></h2>
     <p>Citizenship, residence and Golden Visa programmes, and international real estate, across 17 countries. Ethos compares every programme against what your family actually needs.</p>
     <a class="btn btn-ink" href="#programmes">Explore countries <span>→</span></a>
   </div>
@@ -140,83 +143,9 @@
   </div>
 </section>
 
-<!-- 05 · LIVING IN EUROPE -->
-<section class="v-europe pat" id="europe">
-  <h2 class="v-h dark v-europe-title reveal">Living in Europe</h2>
-  <p class="v-europe-lead reveal">Every home is a deliberate choice. Ethos does more than prepare the file: we help your family choose where to live, where to study and where to hold your assets.</p>
-  <div class="v-collage" data-collage>
-    <i class="v-collage-block"></i>
-    <div class="v-collage-main"><img class="is-active" src="assets/img/prog-greece.jpg" alt="Greece"><img src="assets/img/france.jpg" alt="France"><img src="assets/img/hungary.jpg" alt="Hungary"></div>
-    <img class="v-collage-pol" src="assets/img/villa.jpg" alt="A castle among autumn forests">
-    <div class="v-cap">
-      <div class="is-active"><b>GREECE · GOLDEN VISA</b><p>From EUR 250,000 · Whole family · No minimum stay.</p></div>
-      <div><b>FRANCE · LONG-STAY VISA</b><p>Long-stay visas for the whole family, at the heart of European culture.</p></div>
-      <div><b>HUNGARY · GUEST INVESTOR</b><p>EU residence for the whole family, a gateway to the Schengen area.</p></div>
-      <a href="#contact">Explore&nbsp;&nbsp;→</a>
-    </div>
-    <span class="v-count"><span data-collage-n>01</span> / 03</span>
-    <div class="v-arrows"><button class="sq-sm" data-collage-prev aria-label="Previous">←</button><button class="sq-sm" data-collage-next aria-label="Next">→</button></div>
-    <figure class="v-fr"><img src="assets/img/france.jpg" alt="France"><figcaption>FRANCE · LONG-STAY VISA</figcaption></figure>
-    <figure class="v-hu"><img src="assets/img/hungary.jpg" alt="Hungary"><figcaption>HUNGARY · GUEST INVESTOR</figcaption></figure>
-  </div>
-</section>
-
-<!-- 06 · WHY CHOOSE ETHOS -->
-<section class="v-why">
-  <div class="v-why-head reveal">
-    <h2 class="v-h dark">Why choose<br><em>Ethos?</em></h2>
-    <div class="v-why-side">
-      <p>The four principles of Ethos. Timelines and costs are stated upfront, in writing.</p>
-      <a class="btn btn-ink" href="#programmes">Explore countries <span>→</span></a>
-    </div>
-  </div>
-  <ol class="v-why-cards" data-why>
-    <li class="gold reveal" style="--d:0"><h3>Strategy before product</h3><p>We start from your goals (travel, tax, education, succession), not from a list of programmes.</p><div class="v-why-img"><img src="assets/img/about-1.jpg" alt=""></div></li>
-    <li class="low reveal" style="--d:1"><h3>Due diligence first</h3><p>Every file is screened by a compliance specialist before it reaches a government authority.</p><div class="v-why-img"><img src="assets/img/private.jpg" alt=""></div></li>
-    <li class="reveal" style="--d:2"><h3>Transparent fees</h3><p>One fixed service fee, agreed in writing. No commissions hidden in property prices.</p><div class="v-why-img"><img src="assets/img/about-2.jpg" alt=""></div></li>
-    <li class="low reveal" style="--d:3"><h3>With you for life</h3><p>Renewals, new family members and future moves are still handled by the same specialist.</p><div class="v-why-img"><img src="assets/img/path-3.jpg" alt=""></div></li>
-  </ol>
-</section>
-
-<!-- 08 · OFFICES -->
-<section class="network v-network">
-  <div class="split-head">
-    <h2 class="v-h dark reveal">Our offices,<br><em>one partner network</em></h2>
-    <div class="split-desc reveal" style="--d:1">
-      <p>Ethos works with legal, financial and real estate firms in Switzerland, Austria, Hungary, Malta, France, Cyprus, Spain and Latvia.</p>
-      <a class="btn btn-ink" href="#contact">Connect with Ethos <span>→</span></a>
-    </div>
-  </div>
-  <div class="offices">
-    <article class="office reveal" style="--d:0"><img src="assets/img/office-hanoi.jpg" alt=""><div class="o-top"><span class="chip">Office</span><span>01</span></div><div class="o-bot"><h3>Hanoi</h3><span>VIETNAM</span></div></article>
-    <article class="office reveal" style="--d:1"><img src="assets/img/office-hcm.jpg" alt=""><div class="o-top"><span class="chip">Office</span><span>02</span></div><div class="o-bot"><h3>Ho Chi Minh City</h3><span>VIETNAM</span></div></article>
-    <article class="office reveal" style="--d:2"><img src="assets/img/office-birkirkara.jpg" alt=""><div class="o-top"><span class="chip">Office</span><span>03</span></div><div class="o-bot"><h3>Birkirkara</h3><span>MALTA</span></div></article>
-    <article class="office reveal" style="--d:3"><img src="assets/img/office-budapest.jpg" alt=""><div class="o-top"><span class="chip">Office</span><span>04</span></div><div class="o-bot"><h3>Budapest</h3><span>HUNGARY</span></div></article>
-    <article class="office reveal" style="--d:4"><img src="assets/img/office-dubai-v2.jpg" alt=""><div class="o-top"><span class="chip">Office</span><span>05</span></div><div class="o-bot"><h3>Dubai</h3><span>UAE</span></div></article>
-  </div>
-  <div class="partners reveal">
-    <p>LEGAL, FINANCIAL AND REAL ESTATE PARTNERS</p>
-    <div class="partners-strip"><div class="partners-track"><img src="assets/img/partners.png" alt="Erste Group, Corrieri Cilia, Bekes Partners, MBH Bank, Wiener Privatbank, Concorde, Forestay Group"><img src="assets/img/partners.png" alt="" aria-hidden="true"></div></div>
-  </div>
-</section>
-
-<!-- 09 · STORIES -->
-<section class="v-stories" id="family-stories">
-  <img class="v-stories-bg" src="assets/img/stories-villa.jpg" alt="">
-  <h2 class="v-h reveal">Stories from<br>the families we serve</h2>
-  <blockquote class="v-quote-card reveal" style="--d:1">
-    <div><span class="qmark">“</span><p>At our first meeting, nobody talked about price. They asked about our children.</p></div>
-    <footer>THE H. FAMILY<br>Hanoi → Greece</footer>
-  </blockquote>
-  <div class="v-stories-side reveal" style="--d:2">
-    <p><b>Next</b><br>Mr. T. · Ho Chi Minh City → Hungary</p>
-    <small>Anonymised, published<br>with the family’s consent</small>
-  </div>
-</section>
-
-<!-- 10 · ETHOS PRIVATE -->
+<!-- 06 · ETHOS PRIVATE -->
 <section class="v-private" id="private">
-  <img class="v-private-sm reveal" src="assets/img/about-2.jpg" alt="">
+  <img class="v-private-sm reveal" src="assets/img/v2-private-small-hd.jpg" alt="">
   <img class="v-private-big reveal" style="--d:1" src="assets/img/private.jpg" alt="">
   <div class="v-private-text reveal">
     <h2 class="v-h">Ethos Private,<br><em>a private door</em></h2>
@@ -237,6 +166,59 @@
   </div>
 </section>
 
+<!-- 07 · WHY CHOOSE ETHOS -->
+<section class="v-why">
+  <div class="v-why-head reveal">
+    <h2 class="v-h dark">Why choose<br><em>Ethos?</em></h2>
+    <div class="v-why-side">
+      <p>The four principles of Ethos. Timelines and costs are stated upfront, in writing.</p>
+      <a class="btn btn-ink" href="#about">How Ethos works <span>→</span></a>
+    </div>
+  </div>
+  <ol class="v-why-cards" data-why>
+    <li class="gold reveal" style="--d:0"><h3>Strategy before product</h3><p>We start from your goals (travel, tax, education, succession), not from a list of programmes.</p><div class="v-why-img"><img src="assets/img/why-1.jpg" alt=""></div></li>
+    <li class="low reveal" style="--d:1"><h3>Due diligence first</h3><p>Every file is screened by a compliance specialist before it reaches a government authority.</p><div class="v-why-img"><img src="assets/img/why-2-hd.jpg" alt=""></div></li>
+    <li class="reveal" style="--d:2"><h3>Transparent fees</h3><p>One fixed service fee, agreed in writing. No commissions hidden in property prices.</p><div class="v-why-img"><img src="assets/img/why-3-hd.jpg" alt=""></div></li>
+    <li class="low reveal" style="--d:3"><h3>With you for life</h3><p>Renewals, new family members and future moves are still handled by the same specialist.</p><div class="v-why-img"><img src="assets/img/why-4.jpg" alt=""></div></li>
+  </ol>
+</section>
+
+<!-- 08 · STORIES -->
+<section class="v-stories" id="family-stories">
+  <img class="v-stories-bg" src="assets/img/stories-villa.jpg" alt="">
+  <h2 class="v-h reveal">Stories from<br><em>our families</em></h2>
+  <blockquote class="v-quote-card reveal" style="--d:1">
+    <div><span class="qmark">“</span><p>At our first meeting, nobody talked about price. They asked about our children.</p></div>
+    <footer>THE H. FAMILY<br>Hanoi → Greece</footer>
+  </blockquote>
+  <div class="v-stories-side reveal" style="--d:2">
+    <p><b>Next</b><br>Mr. T. · Ho Chi Minh City → Hungary</p>
+    <small>Anonymised, published<br>with the family’s consent</small>
+  </div>
+</section>
+
+<!-- 09 · OFFICES -->
+<section class="network v-network">
+  <div class="split-head">
+    <h2 class="v-h dark reveal">5 locations,<br><em>1 partner network</em></h2>
+    <div class="split-desc reveal" style="--d:1">
+      <p>Ethos works with legal, financial and real estate firms in Switzerland, Austria, Hungary, Malta, France, Cyprus, Spain and Latvia.</p>
+      <a class="btn btn-ink" href="#contact">Connect with Ethos <span>→</span></a>
+    </div>
+  </div>
+  <div class="offices">
+    <article class="office reveal" style="--d:0"><img src="assets/img/office-hanoi.jpg" alt=""><div class="o-top"><span class="chip">Presence</span><span>01</span></div><div class="o-bot"><h3>Hanoi</h3><span>VIETNAM</span></div></article>
+    <article class="office reveal" style="--d:1"><img src="assets/img/office-hcm.jpg" alt=""><div class="o-top"><span class="chip">Presence</span><span>02</span></div><div class="o-bot"><h3>Ho Chi Minh City</h3><span>VIETNAM</span></div></article>
+    <article class="office reveal" style="--d:2"><img src="assets/img/office-budapest.jpg" alt=""><div class="o-top"><span class="chip">Presence</span><span>03</span></div><div class="o-bot"><h3>Hungary</h3><span>EUROPE</span></div></article>
+    <article class="office reveal" style="--d:3"><img src="assets/img/office-turkiye-v2.jpg" alt=""><div class="o-top"><span class="chip">Presence</span><span>04</span></div><div class="o-bot"><h3>Türkiye</h3><span>TURKEY</span></div></article>
+    <article class="office reveal" style="--d:4"><img src="assets/img/office-dubai-v2.jpg" alt=""><div class="o-top"><span class="chip">Presence</span><span>05</span></div><div class="o-bot"><h3>Dubai</h3><span>UAE</span></div></article>
+  </div>
+  <div class="partners reveal">
+    <p>LEGAL, FINANCIAL AND REAL ESTATE PARTNERS</p>
+    <div class="partners-strip"><div class="partners-track"><img src="assets/img/partners.png" alt="Erste Group, Corrieri Cilia, Bekes Partners, MBH Bank, Wiener Privatbank, Concorde, Forestay Group"><img src="assets/img/partners.png" alt="" aria-hidden="true"></div></div>
+  </div>
+</section>
+
 <!-- 11 · KNOWLEDGE -->
 <section class="knowledge" id="knowledge">
   <div class="split-head">
@@ -247,7 +229,7 @@
     </div>
   </div>
   <div class="chips reveal" role="tablist">
-    <button class="is-active">All</button><button>Residence</button><button>Citizenship</button><button>Investment</button><button>Markets</button><button>Guides</button>
+    <button class="is-active">All</button><button>Residence</button><button>Citizenship</button><button>Ethos Private</button><button>Markets</button><button>Guides</button>
   </div>
   <div class="articles">
     <a class="feature reveal" href="#knowledge">
@@ -267,22 +249,23 @@
 <!-- 12 · CONTACT -->
 <section class="v-contact" id="contact">
   <div class="v-contact-card reveal">
-    <img src="assets/img/meeting-room.jpg" alt="">
+    <img src="assets/img/v2-contact.jpg" alt="">
     <div class="v-contact-body">
       <h2 class="v-h">Begin with a<br>private conversation</h2>
       <p class="v-contact-lines"><a href="tel:+84915555655">HOTLINE 24/7&nbsp;&nbsp;&nbsp;(+84) 91 5555 655</a><a href="mailto:cs@ethos.com.vn">EMAIL&nbsp;&nbsp;&nbsp;cs@ethos.com.vn</a></p>
       <p class="v-contact-desc">Connect with our advisory team to build a confidential and sustainable global mobility strategy. Contact us for dedicated support.</p>
+      <a class="btn btn-rust v-contact-btn" href="mailto:cs@ethos.com.vn">Book a Consultation <span>→</span></a>
     </div>
   </div>
 </section>
-<footer class="site-footer">
+<footer class="site-footer v-footer">
   <svg class="footer-ethos" viewBox="0 0 915 126" aria-hidden="true"><use href="#ethos-word"/></svg>
   <div class="footer-row">
-    <div class="footer-brand"><img src="assets/img/logo-white.png" alt="Ethos" width="120" height="72"><p>The world is home · Assets are global · Legacy is generational</p></div>
+    <div class="footer-brand"><img src="assets/img/logo-dark.svg" alt="Ethos" width="194" height="40"><p>The world is home · Assets are global · Legacy is generational</p></div>
     <div class="footer-cols">
-      <div><h4>PROGRAMMES</h4><a href="#residence">Residence</a><a href="#citizenship">Citizenship</a><a href="#europe">Compare</a><a href="#contact">Cost estimate</a></div>
-      <div><h4>ETHOS</h4><a href="#about">About Ethos</a><a href="#private">Ethos Private</a><a href="#family-stories">Client stories</a><a href="#contact">Careers</a></div>
-      <div><h4>KNOWLEDGE</h4><a href="#knowledge">Articles</a><a href="#knowledge">The Legacy Salon</a><a href="#knowledge">FAQ</a></div>
+      <div><h4>SERVICES</h4><a href="#services">Citizenship</a><a href="#services">Residence</a><a href="#services">Real Estate</a><a href="#private">Ethos Private</a></div>
+      <div><h4>ETHOS</h4><a href="#about">About Ethos</a><a href="#about">How Ethos works</a><a href="#family-stories">Client stories</a><a href="#contact">For Partners</a></div>
+      <div><h4>MORE</h4><a href="#knowledge">News</a><a href="#knowledge">Press</a><a href="#contact">Privacy Policy</a><a href="#contact">Terms</a><a class="f-hot" href="tel:+84915555655">Hotline (+84) 91 5555 655</a></div>
     </div>
   </div>
   <p class="legal">© 2026 Ethos. All rights reserved.</p>
