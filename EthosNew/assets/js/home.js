@@ -116,6 +116,24 @@
   }
   paint(); arm();
 
+  /* 3b. Stories: gentle slider through the (demo) client stories */
+  const qc = $('.qcard');
+  if (qc) {
+    const qsl = $$('.qs', qc), qd = $('.q-dots', qc);
+    let qi = 0, qt = null, qvis = true;
+    const qdots = qsl.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `Story ${i + 1}`); b.addEventListener('click', () => qgo(i)); qd.appendChild(b); return b; });
+    const qpaint = () => { qsl.forEach((s, i) => { s.classList.toggle('is-active', i === qi); s.setAttribute('aria-hidden', String(i !== qi)); }); qdots.forEach((d, i) => { d.classList.toggle('on', i === qi); d.setAttribute('aria-selected', String(i === qi)); }); };
+    const qarm = () => { clearTimeout(qt); if (reduce || qsl.length < 2) return; qt = setTimeout(() => { if (qvis && !document.hidden) qgo(qi + 1); else qarm(); }, 8000); };
+    const qgo = n => { qi = (n + qsl.length) % qsl.length; qpaint(); qarm(); };
+    $('.qa.prev', qc).addEventListener('click', () => qgo(qi - 1));
+    $('.qa.next', qc).addEventListener('click', () => qgo(qi + 1));
+    let qx = null;
+    qc.addEventListener('touchstart', e => { qx = e.touches[0].clientX; }, { passive: true });
+    qc.addEventListener('touchend', e => { if (qx === null) return; const dx = e.changedTouches[0].clientX - qx; if (Math.abs(dx) > 45) qgo(qi + (dx < 0 ? 1 : -1)); qx = null; }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { qvis = en.isIntersecting; }, { threshold: .2 }).observe(qc);
+    qpaint(); qarm();
+  }
+
   /* 4. Soft reveal + gentle count-up */
   const rv = $$('.rv');
   if (!('IntersectionObserver' in window) || reduce) rv.forEach(e => e.classList.add('in'));
